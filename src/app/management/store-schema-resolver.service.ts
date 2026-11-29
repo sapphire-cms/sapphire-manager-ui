@@ -1,18 +1,18 @@
 import {ActivatedRouteSnapshot, Resolve} from '@angular/router';
-import {ContentSchema} from '@sapphire-cms/core';
 import {ManagementClient} from './management-client.service';
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
+import {StoreSchema} from '@sapphire-cms/core';
 
-export const CONTENT_SCHEMA_KEY = 'contentSchema';
+export const STORE_SCHEMA_KEY = 'storeSchema';
 
 @Injectable()
-export class ContentSchemaResolver implements Resolve<ContentSchema> {
+export class StoreSchemaResolver implements Resolve<StoreSchema> {
   constructor(private readonly managementService: ManagementClient) {
   }
 
-  public resolve(route: ActivatedRouteSnapshot): Observable<ContentSchema> {
+  public resolve(route: ActivatedRouteSnapshot): Observable<StoreSchema> {
     const store = route.paramMap.get('store')!;
-    return this.managementService.getContentSchema(store);
+    return this.managementService.getStoreSchema(store);
   }
 }

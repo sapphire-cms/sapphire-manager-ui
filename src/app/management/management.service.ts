@@ -1,16 +1,15 @@
 import {Injectable} from '@angular/core';
 import {ManagementClient} from './management-client.service';
 import {
-  ContentSchema,
   ContentValidationResult,
-  createHiddenCollectionSchema,
+  createHiddenStoreSchema,
   Document,
   DocumentContent,
   DocumentReference,
   FieldSchema,
   FieldsValidationResult,
   InvalidDocumentError,
-  matchError,
+  matchError, StoreSchema,
   ValidationResult
 } from '@sapphire-cms/core';
 import {failure, Outcome, Program, program, success} from 'defectless';
@@ -22,7 +21,7 @@ export class ManagementService {
   constructor(private readonly managementClient: ManagementClient) {
   }
 
-  public loadDocument(docRef: DocumentReference, schema: ContentSchema | FieldSchema): Outcome<FullDocument, MissingDocumentError | UnexpectedServerError> {
+  public loadDocument(docRef: DocumentReference, schema: StoreSchema | FieldSchema): Outcome<FullDocument, MissingDocumentError | UnexpectedServerError> {
     return program(
       function* (): Program<FullDocument, MissingDocumentError | UnexpectedServerError> {
         const document: Document = yield this.managementClient.fetchDocument(docRef);
@@ -63,11 +62,11 @@ export class ManagementService {
     );
   }
 
-  public saveDocument(document: FullDocument, contentSchema: ContentSchema): Outcome<FullDocument, UnexpectedServerError> {
+  public saveDocument(document: FullDocument, storeSchema: StoreSchema): Outcome<FullDocument, UnexpectedServerError> {
     return program(
       function* (): Program<FullDocument, UnexpectedServerError> {
         const transactionId: string = yield this.managementClient.startTransaction();
-        const savedDocument: FullDocument = yield this._saveDocument(document, contentSchema, transactionId);
+        const savedDocument: FullDocument = yield this._saveDocument(document, storeSchema, transactionId);
         yield this.managementClient.completeTransaction(transactionId);
         return savedDocument;
       },
@@ -75,14 +74,14 @@ export class ManagementService {
     );
   }
 
-  private _saveDocument(document: FullDocument, contentSchema: ContentSchema, transactionId: string): Outcome<FullDocument, UnexpectedServerError> {
+  private _saveDocument(document: FullDocument, storeSchema: StoreSchema, transactionId: string): Outcome<FullDocument, UnexpectedServerError> {
     const docClone = document.clone();
 
     return program(
       function* (): Program<FullDocument, UnexpectedServerError> {
-        for (const fieldSchema of contentSchema.fields) {
+        for (const fieldSchema of storeSchema.fields) {
           if (fieldSchema.type.name === 'group' && docClone.content[fieldSchema.name]) {
-            const hiddenCollectionSchema = createHiddenCollectionSchema(contentSchema, fieldSchema);
+            const hiddenCollectionSchema = createHiddenStoreSchema(storeSchema, fieldSchema);
 
             if (fieldSchema.isList) {
               const groupDocs = docClone.content[fieldSchema.name] as FullDocument[];
@@ -99,7 +98,7 @@ export class ManagementService {
 
         const flatContent: DocumentContent = {};
 
-        for (const fieldSchema of contentSchema.fields) {
+        for (const fieldSchema of storeSchema.fields) {
           if (fieldSchema.type.name === 'group' && docClone.content[fieldSchema.name]) {
             if (fieldSchema.isList) {
               const groupDocs = docClone.content[fieldSchema.name] as FullDocument[];

@@ -1,10 +1,10 @@
 <h3 class="title is-3">Documents list</h3>
 
-<scms-doc-path-navbar [contentSchema]="contentSchema">
+<scms-doc-path-navbar [storeSchema]="storeSchema">
 </scms-doc-path-navbar>
 
-@if (contentSchema.description) {
-  <p>{{contentSchema.description}}</p>
+@if (storeSchema.description) {
+  <p>{{storeSchema.description}}</p>
 }
 
 <nav class="navbar">
@@ -39,7 +39,7 @@
         <tr>
           <td>
             <a [routerLink]="docLink(doc)">
-              @if (contentSchema.type === ContentType.SINGLETON) {
+              @if (storeSchema.type === ContentType.SINGLETON) {
                 <strong>{{doc.store}}</strong>
               }
 
@@ -55,7 +55,7 @@
 
           <td class="has-text-right">
             <p class="tags is-inline-flex">
-              @for (variant of contentSchema!.variants.values; track variant) {
+              @for (variant of storeSchema!.variants.values; track variant) {
                 <a>
                   <span class="tag" [class.is-info]="doc.variants.includes(variant)">{{variant}}</span>
                 </a>
@@ -95,7 +95,7 @@
 } @else {
   <article class="message is-info">
     <div class="message-body">
-      Currently store <strong>{{ contentSchema.label || contentSchema.name }}</strong> is empty.
+      Currently store <strong>{{ storeSchema.label || storeSchema.name }}</strong> is empty.
     </div>
   </article>
 }

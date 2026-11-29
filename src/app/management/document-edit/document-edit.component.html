@@ -1,6 +1,6 @@
 <h3 class="title is-3">Edit document</h3>
 
-<scms-doc-path-navbar [contentSchema]="contentSchema"
+<scms-doc-path-navbar [storeSchema]="storeSchema"
                       [path]="originalDocument.ref.path"
                       [docId]="originalDocument.ref.docId">
 </scms-doc-path-navbar>
@@ -12,7 +12,7 @@
         <div class="field is-grouped">
           <div class="control">
             <a class="button"
-               [routerLink]="[ '/management', 'stores', contentSchema.name ]">
+               [routerLink]="[ '/management', 'stores', storeSchema.store ]">
               <span>Abandon</span>
             </a>
           </div>
@@ -55,7 +55,7 @@
   </article>
 }
 
-<scms-document-form [contentSchema]="contentSchema"
+<scms-document-form [storeSchema]="storeSchema"
                     [document]="originalDocument"
                     (documentChange)="onDocumentChange($event)">
 </scms-document-form>

@@ -1,10 +1,12 @@
 import {
-  ContentSchema,
   ContentType,
   ContentValidationResult,
-  createHiddenCollectionSchema,
-  DocumentReference, DocumentStatus,
-  FieldsValidationResult, FieldTypeSchema,
+  createHiddenStoreSchema,
+  DocumentReference,
+  DocumentStatus,
+  FieldsValidationResult,
+  FieldTypeSchema,
+  StoreSchema,
   ValidationResult,
 } from '@sapphire-cms/core';
 import {Clonable, Cloner} from '../../utils/clonable';
@@ -56,16 +58,16 @@ const contentValidationResultCloner: Cloner<ContentValidationResult> = (validati
 }
 
 export class FullDocument implements Clonable<FullDocument> {
-  public static createEmpty(contentSchema: ContentSchema): FullDocument {
+  public static createEmpty(storeSchema: StoreSchema): FullDocument {
     const content: FullDocumentContent = {};
 
-    for (const fieldSchema of contentSchema.fields) {
+    for (const fieldSchema of storeSchema.fields) {
       content[fieldSchema.name] = fieldSchema.isList ? [] : undefined;
 
       if (fieldSchema.isList) {
         content[fieldSchema.name] = [];
       } else if (fieldSchema.type.name === 'group' && fieldSchema.required) {
-        const groupFieldSchema = createHiddenCollectionSchema(contentSchema, fieldSchema);
+        const groupFieldSchema = createHiddenStoreSchema(storeSchema, fieldSchema);
         content[fieldSchema.name] = FullDocument.createEmpty(groupFieldSchema);
       } else {
         content[fieldSchema.name] = emptySimpleValue(fieldSchema.type);
@@ -73,8 +75,8 @@ export class FullDocument implements Clonable<FullDocument> {
     }
 
     return new FullDocument(
-      new DocumentReference(contentSchema.name, []),
-      contentSchema.type,
+      new DocumentReference(storeSchema.store, []),
+      storeSchema.type,
       DocumentStatus.DRAFT,
       '',
       '',

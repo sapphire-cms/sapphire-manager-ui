@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {ContentSchema, createHiddenCollectionSchema, FieldSchema} from '@sapphire-cms/core';
+import {createHiddenStoreSchema, FieldSchema, StoreSchema} from '@sapphire-cms/core';
 import {FullDocument} from '../forms.types';
 
 @Component({
@@ -11,7 +11,7 @@ import {FullDocument} from '../forms.types';
 export class GroupFieldComponent implements OnInit {
 
   @Input()
-  public contentSchema!: ContentSchema;
+  public storeSchema!: StoreSchema;
 
   @Input()
   public fieldSchema!: FieldSchema;
@@ -22,10 +22,10 @@ export class GroupFieldComponent implements OnInit {
   @Output()
   public readonly groupDocChange = new EventEmitter<FullDocument>();
 
-  protected hiddenCollectionSchema!: ContentSchema;
+  protected hiddenCollectionSchema!: StoreSchema;
 
   ngOnInit(): void {
-    this.hiddenCollectionSchema = createHiddenCollectionSchema(this.contentSchema, this.fieldSchema);
+    this.hiddenCollectionSchema = createHiddenStoreSchema(this.storeSchema, this.fieldSchema);
 
     if (this.fieldSchema.required) {
       this.createEmptyDoc();

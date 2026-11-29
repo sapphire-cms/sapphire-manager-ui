@@ -20,7 +20,7 @@
         </button>
       </div>
 
-      <scms-document-form [contentSchema]="hiddenCollectionSchema"
+      <scms-document-form [storeSchema]="hiddenCollectionSchema"
                           [document]="groupDoc"
                           (documentChange)="groupDocChange.emit($event)">
       </scms-document-form>

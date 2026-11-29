@@ -5,15 +5,11 @@ import {
   effect,
   EventEmitter,
   input,
-  Input, OnInit,
+  Input,
+  OnInit,
   Output
 } from '@angular/core';
-import {
-  ContentSchema,
-  createHiddenCollectionSchema,
-  FieldSchema,
-  ValidationResult
-} from '@sapphire-cms/core';
+import {createHiddenStoreSchema, FieldSchema, StoreSchema, ValidationResult} from '@sapphire-cms/core';
 import {EditableList, FullDocument} from '../forms.types';
 
 @Component({
@@ -25,7 +21,7 @@ import {EditableList, FullDocument} from '../forms.types';
 export class GroupListFieldComponent implements OnInit {
 
   @Input()
-  public contentSchema!: ContentSchema;
+  public storeSchema!: StoreSchema;
 
   @Input()
   public fieldSchema!: FieldSchema;
@@ -38,7 +34,7 @@ export class GroupListFieldComponent implements OnInit {
   @Output()
   public readonly groupDocsChange = new EventEmitter<FullDocument[]>();
 
-  protected hiddenCollectionSchema!: ContentSchema;
+  protected hiddenCollectionSchema!: StoreSchema;
   protected editableList: EditableList<FullDocument> = new EditableList([]);
 
   constructor(private readonly cdr: ChangeDetectorRef) {
@@ -48,7 +44,7 @@ export class GroupListFieldComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.hiddenCollectionSchema = createHiddenCollectionSchema(this.contentSchema, this.fieldSchema);
+    this.hiddenCollectionSchema = createHiddenStoreSchema(this.storeSchema, this.fieldSchema);
   }
 
   protected onValueChange(index: number, newValue: FullDocument) {

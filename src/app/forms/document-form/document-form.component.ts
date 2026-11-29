@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, effect, EventEmitter, input, Input, Output} from '@angular/core';
-import {ContentSchema, ValidationResult} from '@sapphire-cms/core';
+import {StoreSchema, ValidationResult} from '@sapphire-cms/core';
 import {FullDocument, PrimitiveList, PrimitiveValue} from '../forms.types';
 
 @Component({
@@ -11,7 +11,7 @@ import {FullDocument, PrimitiveList, PrimitiveValue} from '../forms.types';
 export class DocumentFormComponent {
 
   @Input()
-  public contentSchema!: ContentSchema;
+  public storeSchema!: StoreSchema;
 
   public document = input<FullDocument>();
 

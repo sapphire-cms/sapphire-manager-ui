@@ -1,8 +1,8 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnDestroy} from '@angular/core';
-import {ContentSchema, ContentType, DocumentReference,} from '@sapphire-cms/core';
+import {ContentType, DocumentReference, StoreSchema,} from '@sapphire-cms/core';
 import {map, Subject, takeUntil} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
-import {CONTENT_SCHEMA_KEY} from '../content-schema.resolver';
+import {STORE_SCHEMA_KEY} from '../store-schema-resolver.service';
 import {FullDocument} from '../../forms/forms.types';
 import {ManagementService} from '../management.service';
 
@@ -15,7 +15,7 @@ import {ManagementService} from '../management.service';
 export class DocumentCreateComponent implements OnDestroy {
   protected readonly ContentType = ContentType;
 
-  protected contentSchema!: ContentSchema;
+  protected storeSchema!: StoreSchema;
 
   protected docId?: string;
   protected docIdValid = true;
@@ -33,10 +33,10 @@ export class DocumentCreateComponent implements OnDestroy {
               private readonly activatedRoute: ActivatedRoute,
               private readonly cdr: ChangeDetectorRef) {
     this.activatedRoute.parent?.data
-      .pipe(map(data => data[CONTENT_SCHEMA_KEY]), takeUntil(this.destroy$))
-      .subscribe((contentSchema: ContentSchema) => {
-        this.contentSchema = contentSchema;
-        this.document = FullDocument.createEmpty(contentSchema);
+      .pipe(map(data => data[STORE_SCHEMA_KEY]), takeUntil(this.destroy$))
+      .subscribe((storeSchema: StoreSchema) => {
+        this.storeSchema = storeSchema;
+        this.document = FullDocument.createEmpty(storeSchema);
         this.cdr.markForCheck();
       });
   }
@@ -64,9 +64,9 @@ export class DocumentCreateComponent implements OnDestroy {
 
   protected saveDocument() {
     const documentCopy = this.document!.clone();
-    documentCopy.ref = new DocumentReference(this.contentSchema.name, this.path, this.docId);
+    documentCopy.ref = new DocumentReference(this.storeSchema.store, this.path, this.docId);
 
-    this.managementService.saveDocument(documentCopy, this.contentSchema).match(
+    this.managementService.saveDocument(documentCopy, this.storeSchema).match(
       document => {
         if (document.valid) {
           const ref = document.ref;

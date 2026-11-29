@@ -6,7 +6,7 @@ import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {ManagementComponent} from './management/management.component';
 import {RouterLink, RouterModule} from '@angular/router';
 import {StoreDetailsComponent} from './store-details/store-details.component';
-import {ContentSchemaResolver} from './content-schema.resolver';
+import {StoreSchemaResolver} from './store-schema-resolver.service';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
 import {routes} from './management-routes';
 import {FormsModule} from '../forms/forms.module';
@@ -61,7 +61,7 @@ import {MediaThumbnailComponent} from './media-thumbnail/media-thumbnail.compone
     provideHttpClient(withInterceptorsFromDi()),
     ManagementClient,
     ManagementService,
-    ContentSchemaResolver,
+    StoreSchemaResolver,
     DocumentResolver,
   ]
 })

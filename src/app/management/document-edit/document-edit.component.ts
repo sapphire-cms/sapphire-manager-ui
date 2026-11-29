@@ -1,8 +1,8 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnDestroy} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {ContentSchema,} from '@sapphire-cms/core';
+import {StoreSchema,} from '@sapphire-cms/core';
 import {Subject, takeUntil} from 'rxjs';
-import {CONTENT_SCHEMA_KEY} from '../content-schema.resolver';
+import {STORE_SCHEMA_KEY} from '../store-schema-resolver.service';
 import deepEqual from 'fast-deep-equal/es6';
 import {ManagementService} from '../management.service';
 import {FullDocument} from '../../forms/forms.types';
@@ -16,7 +16,7 @@ import {DOCUMENT_KEY} from '../document.resolver';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentEditComponent implements OnDestroy {
-  protected contentSchema!: ContentSchema;
+  protected storeSchema!: StoreSchema;
   protected originalDocument!: FullDocument;
   protected changedDocument!: FullDocument;
   protected unexpectedServerError?: string;
@@ -30,7 +30,7 @@ export class DocumentEditComponent implements OnDestroy {
     this.activatedRoute.data
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => {
-        this.contentSchema = data[CONTENT_SCHEMA_KEY];
+        this.storeSchema = data[STORE_SCHEMA_KEY];
         this.originalDocument = (data[DOCUMENT_KEY] as FullDocument).clone();
         this.changedDocument = this.originalDocument.clone();
       });
@@ -62,7 +62,7 @@ export class DocumentEditComponent implements OnDestroy {
   }
 
   protected saveChanges() {
-    this.managementService.saveDocument(this.changedDocument, this.contentSchema).match(
+    this.managementService.saveDocument(this.changedDocument, this.storeSchema).match(
       document => {
         this.originalDocument = document.clone();
         this.changedDocument = document.clone();
@@ -93,7 +93,7 @@ export class DocumentEditComponent implements OnDestroy {
   }
 
   private loadDocument() {
-    this.managementService.loadDocument(this.originalDocument.ref, this.contentSchema).match(
+    this.managementService.loadDocument(this.originalDocument.ref, this.storeSchema).match(
       document => {
         this.originalDocument = document.clone();
         this.changedDocument = document.clone();

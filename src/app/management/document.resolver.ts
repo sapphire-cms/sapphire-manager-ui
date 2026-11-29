@@ -3,7 +3,7 @@ import {DocumentReference} from '@sapphire-cms/core';
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {FullDocument} from '../forms/forms.types';
-import {CONTENT_SCHEMA_KEY} from './content-schema.resolver';
+import {STORE_SCHEMA_KEY} from './store-schema-resolver.service';
 import {ManagementService} from './management.service';
 
 export const DOCUMENT_KEY = 'document';
@@ -21,10 +21,10 @@ export class DocumentResolver implements Resolve<FullDocument> {
     const ref = variant ? docPath + ':' + variant : docPath;
 
     const docRef = DocumentReference.parse(ref);
-    const contentSchema = route.data[CONTENT_SCHEMA_KEY];
+    const storeSchema = route.data[STORE_SCHEMA_KEY];
 
     return new Observable<FullDocument>(subscriber => {
-      this.managementService.loadDocument(docRef, contentSchema).match(
+      this.managementService.loadDocument(docRef, storeSchema).match(
         document => {
           subscriber.next(document);
           subscriber.complete();

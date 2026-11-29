@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component} from '@angular/core';
 import {AbstractInput} from '../../inputs-base/abstract-input';
 import {ManagementClient} from '../management-client.service';
-import {ContentSchema, ContentType, DocumentInfo, DocumentReference} from '@sapphire-cms/core';
+import {ContentType, DocumentInfo, DocumentReference, StoreSchema} from '@sapphire-cms/core';
 
 @Component({
   selector: 'scms-reference-input',
@@ -12,7 +12,7 @@ import {ContentSchema, ContentType, DocumentInfo, DocumentReference} from '@sapp
 export class ReferenceInputComponent extends AbstractInput<string> {
   protected readonly ContentType = ContentType;
 
-  protected contentSchema!: ContentSchema;
+  protected storeSchema!: StoreSchema;
   protected documents: DocumentInfo[] = [];
   protected pickedShown = false;
 
@@ -22,9 +22,9 @@ export class ReferenceInputComponent extends AbstractInput<string> {
   }
 
   protected showDocumentPicker() {
-    this.managementService.getContentSchema(this.params.store)
-      .subscribe(contentSchema => {
-        this.contentSchema = contentSchema;
+    this.managementService.getStoreSchema(this.params.store)
+      .subscribe(storeSchema => {
+        this.storeSchema = storeSchema;
         this.cdr.markForCheck();
       });
 

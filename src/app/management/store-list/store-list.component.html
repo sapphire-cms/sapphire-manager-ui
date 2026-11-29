@@ -3,10 +3,10 @@
 
   <p class="menu-label">Singletons</p>
   <ul class="menu-list">
-    @for (store of stores; track store.name) {
+    @for (store of stores; track store.store) {
       @if (store.type === ContentType.SINGLETON) {
         <li>
-          <a [routerLink]="['stores', store.name]">
+          <a [routerLink]="['stores', store.store]">
             <scms-content-type-icon [contentType]="ContentType.SINGLETON">
             </scms-content-type-icon>
 
@@ -19,10 +19,10 @@
 
   <p class="menu-label">Collections</p>
   <ul class="menu-list">
-    @for (store of stores; track store.name) {
+    @for (store of stores; track store.store) {
       @if (store.type === ContentType.COLLECTION) {
         <li>
-          <a [routerLink]="['stores', store.name]">
+          <a [routerLink]="['stores', store.store]">
             <scms-content-type-icon [contentType]="ContentType.COLLECTION">
             </scms-content-type-icon>
 
@@ -35,10 +35,10 @@
 
   <p class="menu-label">Trees</p>
   <ul class="menu-list">
-    @for (store of stores; track store.name) {
+    @for (store of stores; track store.store) {
       @if (store.type === ContentType.TREE) {
         <li>
-          <a [routerLink]="['stores', store.name]">
+          <a [routerLink]="['stores', store.store]">
             <scms-content-type-icon [contentType]="ContentType.TREE">
             </scms-content-type-icon>
 

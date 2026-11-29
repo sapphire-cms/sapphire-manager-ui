@@ -3,12 +3,12 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {catchError, finalize, Observable, throwError} from 'rxjs';
 import {
   BranchInfo,
-  ContentSchema,
   Document,
   DocumentContent,
   DocumentInfo,
   DocumentReference,
-  InvalidDocumentError
+  InvalidDocumentError,
+  StoreSchema,
 } from '@sapphire-cms/core';
 import {Outcome} from 'defectless';
 import {MissingDocumentError, UnexpectedServerError} from '../../utils/errors';
@@ -32,10 +32,10 @@ export class ManagementClient {
               private loaderService: LoaderService) {
   }
 
-  public listStores(): Observable<ContentSchema[]> {
+  public listStores(): Observable<StoreSchema[]> {
     this.loaderService.loading = true;
     return this.http
-      .get<ContentSchema[]>(environment.baseUrl + '/rest/management/stores')
+      .get<StoreSchema[]>(environment.baseUrl + '/rest/management/stores')
       .pipe(
         finalize(() => {
           this.loaderService.loading = false;
@@ -43,10 +43,10 @@ export class ManagementClient {
       );
   }
 
-  public getContentSchema(store: string): Observable<ContentSchema> {
+  public getStoreSchema(store: string): Observable<StoreSchema> {
     this.loaderService.loading = true;
     return this.http
-      .get<ContentSchema>(environment.baseUrl + `/rest/management/stores/${store}`)
+      .get<StoreSchema>(environment.baseUrl + `/rest/management/stores/${store}`)
       .pipe(
         finalize(() => {
           this.loaderService.loading = false;

@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
-import {ContentSchema} from '@sapphire-cms/core';
+import {StoreSchema} from '@sapphire-cms/core';
 
 @Component({
   selector: 'scms-doc-path-navbar',
@@ -10,7 +10,7 @@ import {ContentSchema} from '@sapphire-cms/core';
 export class DocPathNavbarComponent {
 
   @Input()
-  public contentSchema!: ContentSchema;
+  public storeSchema!: StoreSchema;
 
   @Input()
   public path: string[] = [];
@@ -19,6 +19,6 @@ export class DocPathNavbarComponent {
   public docId?: string;
 
   protected get docLink(): string[] {
-    return [ '/management', 'stores', this.contentSchema.name, 'docs', ...this.path, ...(this.docId ? [this.docId] : [])];
+    return [ '/management', 'stores', this.storeSchema.store, 'docs', ...this.path, ...(this.docId ? [this.docId] : [])];
   }
 }

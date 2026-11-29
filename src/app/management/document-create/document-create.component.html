@@ -1,6 +1,6 @@
 <h3 class="title is-3">Create document</h3>
 
-<scms-doc-path-navbar [contentSchema]="contentSchema">
+<scms-doc-path-navbar [storeSchema]="storeSchema">
 </scms-doc-path-navbar>
 
 <nav class="navbar">
@@ -10,7 +10,7 @@
         <div class="field is-grouped">
           <div class="control">
             <a class="button"
-               [routerLink]="[ '/management', 'stores', contentSchema.name ]">
+               [routerLink]="[ '/management', 'stores', storeSchema.store ]">
               <span>Abandon</span>
             </a>
           </div>
@@ -39,18 +39,18 @@
   </article>
 }
 
-@if (contentSchema.type != ContentType.SINGLETON) {
+@if (storeSchema.type != ContentType.SINGLETON) {
   <scms-doc-id-input (valueChange)="docId = $event">
   </scms-doc-id-input>
 }
 
-@if (contentSchema.type === ContentType.TREE) {
+@if (storeSchema.type === ContentType.TREE) {
   <scms-doc-path-input (valueChange)="path = $event">
   </scms-doc-path-input>
 }
 
 @if (document) {
-  <scms-document-form [contentSchema]="contentSchema"
+  <scms-document-form [storeSchema]="storeSchema"
                       [document]="document"
                       (documentChange)="document = $event">
   </scms-document-form>

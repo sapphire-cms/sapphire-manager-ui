@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
-import {ContentSchema, ContentType, DocumentInfo, DocumentReference} from '@sapphire-cms/core';
+import {ContentType, DocumentInfo, DocumentReference, StoreSchema} from '@sapphire-cms/core';
 
 @Component({
   selector: 'scms-document-picker',
@@ -11,7 +11,7 @@ export class DocumentPickerComponent {
   protected readonly ContentType = ContentType;
 
   @Input()
-  public contentSchema!: ContentSchema;
+  public storeSchema!: StoreSchema;
 
   @Input()
   public documents: DocumentInfo[] = [];

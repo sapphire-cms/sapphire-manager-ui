@@ -1,8 +1,8 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy} from '@angular/core';
 import {forkJoin, map, mergeMap, Observable, Subject, takeUntil} from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
-import {CONTENT_SCHEMA_KEY} from '../content-schema.resolver';
-import {ContentSchema, ContentType, Document, DocumentInfo, DocumentReference} from '@sapphire-cms/core';
+import {STORE_SCHEMA_KEY} from '../store-schema-resolver.service';
+import {ContentType, Document, DocumentInfo, DocumentReference, StoreSchema} from '@sapphire-cms/core';
 import {ManagementClient} from '../management-client.service';
 
 @Component({
@@ -14,7 +14,7 @@ import {ManagementClient} from '../management-client.service';
 export class StoreDetailsComponent implements OnDestroy {
   protected readonly ContentType = ContentType;
 
-  protected contentSchema!: ContentSchema;
+  protected storeSchema!: StoreSchema;
   protected documents: DocumentInfo[] = [];
 
   private readonly destroy$ = new Subject();
@@ -25,8 +25,8 @@ export class StoreDetailsComponent implements OnDestroy {
     this.activatedRoute.data
       .pipe(
         map(data => {
-          this.contentSchema = data[CONTENT_SCHEMA_KEY];
-          return this.contentSchema.name;
+          this.storeSchema = data[STORE_SCHEMA_KEY];
+          return this.storeSchema.store;
         }),
         mergeMap(store => this.managementService.listDocuments(store)),
         takeUntil(this.destroy$)
@@ -61,7 +61,7 @@ export class StoreDetailsComponent implements OnDestroy {
     }
 
     forkJoin(deleteTasks)
-      .pipe(mergeMap(() => this.managementService.listDocuments(this.contentSchema.name)))
+      .pipe(mergeMap(() => this.managementService.listDocuments(this.storeSchema.store)))
       .subscribe(documents => {
         this.documents = documents;
         this.cdr.markForCheck();

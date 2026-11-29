@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {ContentSchema} from '@sapphire-cms/core';
+import {StoreSchema} from '@sapphire-cms/core';
 import {ManagementClient} from '../management-client.service';
 
 @Component({
@@ -9,7 +9,7 @@ import {ManagementClient} from '../management-client.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManagementComponent implements OnInit {
-  public stores: ContentSchema[] = [];
+  public stores: StoreSchema[] = [];
 
   constructor(public readonly managementService: ManagementClient,
               private readonly cdr: ChangeDetectorRef) {
