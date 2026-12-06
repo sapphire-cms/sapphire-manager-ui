@@ -18,33 +18,33 @@ export class DocumentFormComponent {
   @Output()
   public readonly documentChange = new EventEmitter<FullDocument>();
 
-  protected updatedDocument?: FullDocument;
+  protected editedDocument?: FullDocument;
 
   constructor() {
     effect(() => {
-      this.updatedDocument = this.document()?.clone();
+      this.editedDocument = this.document()?.clone();
     });
   }
 
   protected getPrimitiveValue(fieldName: string): PrimitiveValue | undefined {
-    return this.document()!.content[fieldName] as PrimitiveValue | undefined;
+    return this.editedDocument!.content[fieldName] as PrimitiveValue | undefined;
   }
 
   protected getPrimitiveList(fieldName: string): PrimitiveList {
-    return (this.document()!.content[fieldName] || []) as PrimitiveList;
+    return (this.editedDocument!.content[fieldName] || []) as PrimitiveList;
   }
 
   protected getGroupDoc(fieldName: string): FullDocument | undefined {
-    return this.document()!.content[fieldName] as FullDocument | undefined;
+    return this.editedDocument!.content[fieldName] as FullDocument | undefined;
   }
 
   protected getGroupDocList(fieldName: string): FullDocument[] {
-    return (this.document()!.content[fieldName] || []) as FullDocument[];
+    return (this.editedDocument!.content[fieldName] || []) as FullDocument[];
   }
 
   protected getValidationResults(fieldName: string): ValidationResult[] {
-    return this.document()!.validation
-      ? this.document()!.validation!.fields[fieldName]
+    return this.editedDocument!.validation
+      ? this.editedDocument!.validation!.fields[fieldName]
       : [];
   }
 
@@ -56,7 +56,7 @@ export class DocumentFormComponent {
       | FullDocument
       | FullDocument[]
       | undefined) {
-    this.updatedDocument!.content[fieldName] = newValue;
-    this.documentChange.emit(this.updatedDocument);
+    this.editedDocument!.content[fieldName] = newValue;
+    this.documentChange.emit(this.editedDocument);
   }
 }

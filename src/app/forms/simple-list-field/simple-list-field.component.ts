@@ -22,7 +22,7 @@ export class SimpleListFieldComponent {
   @Input()
   public fieldSchema!: FieldSchema;
 
-  public readonly fieldValue = input<PrimitiveList>([]);
+  public readonly fieldValues = input<PrimitiveList>([]);
 
   @Input()
   public validationResults?: ValidationResult[];
@@ -34,13 +34,18 @@ export class SimpleListFieldComponent {
 
   constructor(private readonly cdr: ChangeDetectorRef) {
     effect(() => {
-      this.editableList = new EditableList<PrimitiveValue | undefined>(this.fieldValue());
+      const fieldValues = this.fieldValues();
+
+      if (!this.editableList.isSameList(fieldValues)) {
+        this.editableList = new EditableList<PrimitiveValue | undefined>(fieldValues);
+      }
     });
   }
 
   protected onValueChange(index: number, newValue: PrimitiveValue | undefined) {
     this.editableList.set(index, newValue);
     this.fieldValueChange.emit(this.editableList.toArray());
+    this.cdr.markForCheck();
   }
 
   protected moveUp(index: number) {

@@ -18,7 +18,7 @@ import {DOCUMENT_KEY} from '../document.resolver';
 export class DocumentEditComponent implements OnDestroy {
   protected storeSchema!: StoreSchema;
   protected originalDocument!: FullDocument;
-  protected changedDocument!: FullDocument;
+  protected editedDocument!: FullDocument;
   protected unexpectedServerError?: string;
 
   private readonly destroy$ = new Subject();
@@ -32,7 +32,7 @@ export class DocumentEditComponent implements OnDestroy {
       .subscribe(data => {
         this.storeSchema = data[STORE_SCHEMA_KEY];
         this.originalDocument = (data[DOCUMENT_KEY] as FullDocument).clone();
-        this.changedDocument = this.originalDocument.clone();
+        this.editedDocument = this.originalDocument.clone();
       });
   }
 
@@ -54,18 +54,18 @@ export class DocumentEditComponent implements OnDestroy {
   }
 
   protected onDocumentChange(updatedDocument: FullDocument) {
-    this.changedDocument = updatedDocument;
+    this.editedDocument = updatedDocument;
   }
 
   protected get documentChanged(): boolean {
-    return !deepEqual(this.originalDocument, this.changedDocument);
+    return !deepEqual(this.originalDocument, this.editedDocument);
   }
 
   protected saveChanges() {
-    this.managementService.saveDocument(this.changedDocument, this.storeSchema).match(
+    this.managementService.saveDocument(this.editedDocument, this.storeSchema).match(
       document => {
         this.originalDocument = document.clone();
-        this.changedDocument = document.clone();
+        this.editedDocument = document.clone();
         this.cdr.markForCheck();
       },
       err => {
@@ -96,7 +96,7 @@ export class DocumentEditComponent implements OnDestroy {
     this.managementService.loadDocument(this.originalDocument.ref, this.storeSchema).match(
       document => {
         this.originalDocument = document.clone();
-        this.changedDocument = document.clone();
+        this.editedDocument = document.clone();
         this.cdr.markForCheck();
       },
       err => {

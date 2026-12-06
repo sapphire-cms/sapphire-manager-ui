@@ -39,7 +39,11 @@ export class GroupListFieldComponent implements OnInit {
 
   constructor(private readonly cdr: ChangeDetectorRef) {
     effect(() => {
-      this.editableList = new EditableList<FullDocument>(this.groupDocs());
+      const groupDocs = this.groupDocs();
+
+      if (!this.editableList.isSameList(groupDocs)) {
+        this.editableList = new EditableList<FullDocument>(groupDocs);
+      }
     });
   }
 
@@ -48,9 +52,9 @@ export class GroupListFieldComponent implements OnInit {
   }
 
   protected onValueChange(index: number, newValue: FullDocument) {
-    const clone = new EditableList<FullDocument>(this.editableList.toArray());
-    clone.set(index, newValue);
-    this.groupDocsChange.emit(clone.toArray());
+    this.editableList.set(index, newValue);
+    this.groupDocsChange.emit(this.editableList.toArray());
+    this.cdr.markForCheck();
   }
 
   protected moveUp(index: number) {

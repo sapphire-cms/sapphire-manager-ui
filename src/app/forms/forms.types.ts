@@ -10,6 +10,7 @@ import {
   ValidationResult,
 } from '@sapphire-cms/core';
 import {Clonable, Cloner} from '../../utils/clonable';
+import deepEqual from 'fast-deep-equal/es6';
 
 export type PrimitiveValue = boolean | number | string;
 export type PrimitiveList<T extends PrimitiveValue = PrimitiveValue> = (T | undefined)[];
@@ -151,24 +152,22 @@ export class FullDocument implements Clonable<FullDocument> {
 export type ListItem = PrimitiveValue | FullDocument;
 
 export interface EditableListItem<T extends ListItem | undefined> {
-  id: string;
+  readonly id: number;
   value: T;
 }
 
 export class EditableList<T extends ListItem | undefined> {
   public readonly items: EditableListItem<T>[];
+  private counter = 0;
 
   constructor(sourceList: T[]) {
     this.items = [];
 
     for (let i = 0; i < sourceList.length; i++) {
       const value = sourceList[i];
-      const id = value instanceof FullDocument
-        ? value.ref.toString()
-        : String(value);
 
       this.items.push({
-        id,
+        id: this.counter++,
         value,
       });
     }
@@ -179,12 +178,8 @@ export class EditableList<T extends ListItem | undefined> {
   }
 
   public add(value: T) {
-    const id = value instanceof FullDocument
-        ? value.ref.toString()
-        : String(value);
-
     this.items.push({
-      id,
+      id: this.counter++,
       value,
     });
   }
@@ -207,5 +202,9 @@ export class EditableList<T extends ListItem | undefined> {
 
   public toArray(): T[] {
     return this.items.map(item => item.value);
+  }
+
+  public isSameList(list: T[]): boolean {
+    return deepEqual(list, this.toArray());
   }
 }

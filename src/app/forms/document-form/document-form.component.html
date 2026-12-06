@@ -23,7 +23,7 @@
         </scms-simple-field>
       } @else {
         <scms-simple-list-field [fieldSchema]="fieldSchema"
-                                [fieldValue]="getPrimitiveList(fieldSchema.name)"
+                                [fieldValues]="getPrimitiveList(fieldSchema.name)"
                                 [validationResults]="getValidationResults(fieldSchema.name)"
                                 (fieldValueChange)="onFieldValueChange(fieldSchema.name, $event)">
         </scms-simple-list-field>
