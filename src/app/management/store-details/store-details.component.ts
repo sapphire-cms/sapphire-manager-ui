@@ -1,9 +1,10 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy} from '@angular/core';
-import {forkJoin, map, mergeMap, Observable, Subject, takeUntil} from 'rxjs';
+import {filter, forkJoin, map, mergeMap, Observable, Subject, switchMap, takeUntil} from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import {STORE_SCHEMA_KEY} from '../store-schema-resolver.service';
 import {ContentType, Document, DocumentInfo, DocumentReference, StoreSchema} from '@sapphire-cms/core';
 import {ManagementClient} from '../management-client.service';
+import {ConfirmationService} from '../../layout/confirmation.service';
 
 @Component({
   selector: 'scms-store-details',
@@ -20,6 +21,7 @@ export class StoreDetailsComponent implements OnDestroy {
   private readonly destroy$ = new Subject();
 
   constructor(private readonly managementService: ManagementClient,
+              private readonly confirmationService: ConfirmationService,
               private readonly activatedRoute: ActivatedRoute,
               private readonly cdr: ChangeDetectorRef) {
     this.activatedRoute.data
@@ -60,9 +62,13 @@ export class StoreDetailsComponent implements OnDestroy {
       deleteTasks.push(task);
     }
 
-    forkJoin(deleteTasks)
-      .pipe(mergeMap(() => this.managementService.listDocuments(this.storeSchema.store)))
-      .subscribe(documents => {
+    this.confirmationService
+      .confirm(`Delete document ${doc.docId}?`)
+      .pipe(
+        filter(confirmed => confirmed),
+        switchMap(() => forkJoin(deleteTasks)),
+        switchMap(() => this.managementService.listDocuments(this.storeSchema.store)),
+      ).subscribe(documents => {
         this.documents = documents;
         this.cdr.markForCheck();
       });

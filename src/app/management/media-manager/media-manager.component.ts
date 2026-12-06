@@ -1,8 +1,9 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Subject, takeUntil} from 'rxjs';
+import {filter, Subject, takeUntil} from 'rxjs';
 import {ManagementClient} from '../management-client.service';
 import {BranchInfo, DocumentInfo, isBranchInfo} from '@sapphire-cms/core';
+import {ConfirmationService} from '../../layout/confirmation.service';
 
 @Component({
   selector: 'scms-media-manager',
@@ -19,6 +20,7 @@ export class MediaManagerComponent implements OnDestroy {
   private readonly destroy$ = new Subject();
 
   constructor(protected readonly activatedRoute: ActivatedRoute,
+              private readonly confirmationService: ConfirmationService,
               private readonly managementClient: ManagementClient,
               private readonly router: Router,
               private readonly cdr: ChangeDetectorRef) {
@@ -33,21 +35,26 @@ export class MediaManagerComponent implements OnDestroy {
   }
 
   protected deleteMedia(mediaDoc: DocumentInfo) {
-    this.managementClient.deleteMedia(mediaDoc.path, mediaDoc.docId!).match(
-      () => {
-        this.loadMedia(this.path);
-      },
-      err => {
-        console.error(err);
-        this.unexpectedServerError = err.message;
-        this.cdr.markForCheck();
-      },
-      defect => {
-        console.error(defect);
-        this.unexpectedServerError = String(defect);
-        this.cdr.markForCheck();
-      },
-    );
+    this.confirmationService
+      .confirm(`Delete media ${mediaDoc.docId}?`)
+      .pipe(filter(confirmed => confirmed))
+      .subscribe(() => {
+        this.managementClient.deleteMedia(mediaDoc.path, mediaDoc.docId!).match(
+          () => {
+            this.loadMedia(this.path);
+          },
+          err => {
+            console.error(err);
+            this.unexpectedServerError = err.message;
+            this.cdr.markForCheck();
+          },
+          defect => {
+            console.error(defect);
+            this.unexpectedServerError = String(defect);
+            this.cdr.markForCheck();
+          },
+        );
+      });
   }
 
   protected get uploadLink(): string[] {

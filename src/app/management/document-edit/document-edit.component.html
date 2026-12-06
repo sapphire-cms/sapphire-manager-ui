@@ -5,6 +5,9 @@
                       [docId]="originalDocument.ref.docId">
 </scms-doc-path-navbar>
 
+<scms-document-status-bar [document]="originalDocument">
+</scms-document-status-bar>
+
 <nav class="navbar">
   <div class="navbar-menu">
     <div class="navbar-end">
@@ -43,9 +46,6 @@
     </div>
   </div>
 </nav>
-
-<scms-document-status-bar [document]="originalDocument">
-</scms-document-status-bar>
 
 @if (unexpectedServerError) {
   <article class="message is-danger">

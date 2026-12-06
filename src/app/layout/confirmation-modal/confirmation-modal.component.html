@@ -1,0 +1,30 @@
+<div class="modal"
+     [class.is-active]="confirmationService.message | async">
+  <div class="modal-background"></div>
+
+  <div class="modal-card">
+    <header class="modal-card-head">
+      <p class="modal-card-title">Confirmation</p>
+    </header>
+
+    <section class="modal-card-body">
+      <p>{{ confirmationService.message | async }}</p>
+    </section>
+
+    <footer class="modal-card-foot">
+      <div class="buttons">
+        <button type="button"
+                class="button"
+                (click)="confirmationService.accept()">
+          <span>Confirm</span>
+        </button>
+
+        <button type="button"
+                class="button"
+                (click)="confirmationService.cancel()">
+          <span>Cancel</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+</div>

@@ -1,7 +1,6 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, Output} from '@angular/core';
 import {BranchInfo, DocumentInfo, isBranchInfo} from '@sapphire-cms/core';
 import {ManagementClient} from '../management-client.service';
-import {environment} from '../../../environments/environment';
 
 @Component({
   selector: 'scms-media-picker',

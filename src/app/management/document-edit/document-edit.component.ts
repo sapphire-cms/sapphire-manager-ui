@@ -1,13 +1,14 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnDestroy} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {StoreSchema,} from '@sapphire-cms/core';
-import {Subject, takeUntil} from 'rxjs';
+import {filter, Subject, switchMap, takeUntil} from 'rxjs';
 import {STORE_SCHEMA_KEY} from '../store-schema-resolver.service';
 import deepEqual from 'fast-deep-equal/es6';
 import {ManagementService} from '../management.service';
 import {FullDocument} from '../../forms/forms.types';
 import {ManagementClient} from '../management-client.service';
 import {DOCUMENT_KEY} from '../document.resolver';
+import {ConfirmationService} from '../../layout/confirmation.service';
 
 @Component({
   selector: 'scms-document-edit',
@@ -25,6 +26,7 @@ export class DocumentEditComponent implements OnDestroy {
 
   constructor(private readonly managementClient: ManagementClient,
               private readonly managementService: ManagementService,
+              private readonly confirmationService: ConfirmationService,
               private readonly activatedRoute: ActivatedRoute,
               private readonly cdr: ChangeDetectorRef) {
     this.activatedRoute.data
@@ -82,9 +84,14 @@ export class DocumentEditComponent implements OnDestroy {
   }
 
   protected publish() {
-    this.managementClient.publishDocument(this.originalDocument.ref).subscribe(() => {
-      this.loadDocument();
-    });
+    this.confirmationService
+      .confirm(`Publish document ${this.originalDocument.ref.docId}?`)
+      .pipe(
+        filter(confirmed => confirmed),
+        switchMap(() => this.managementClient.publishDocument(this.originalDocument.ref)),
+      ).subscribe(() => {
+        this.loadDocument();
+      });
   }
 
   ngOnDestroy() {

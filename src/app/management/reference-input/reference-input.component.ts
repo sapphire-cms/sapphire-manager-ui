@@ -2,6 +2,8 @@ import {ChangeDetectionStrategy, ChangeDetectorRef, Component} from '@angular/co
 import {AbstractInput} from '../../inputs-base/abstract-input';
 import {ManagementClient} from '../management-client.service';
 import {ContentType, DocumentInfo, DocumentReference, StoreSchema} from '@sapphire-cms/core';
+import {LoaderService} from '../../layout/loader.service';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'scms-reference-input',
@@ -17,23 +19,24 @@ export class ReferenceInputComponent extends AbstractInput<string> {
   protected pickedShown = false;
 
   constructor(private readonly managementService: ManagementClient,
+              private loaderService: LoaderService,
               private readonly cdr: ChangeDetectorRef) {
     super();
   }
 
   protected showDocumentPicker() {
-    this.managementService.getStoreSchema(this.params.store)
-      .subscribe(storeSchema => {
-        this.storeSchema = storeSchema;
-        this.cdr.markForCheck();
-      });
+    this.loaderService.loading = true;
 
-    this.managementService.listDocuments(this.params.store)
-      .subscribe(documents => {
-        this.documents = documents;
-        this.pickedShown = true;
-        this.cdr.markForCheck();
-      });
+    forkJoin({
+      storeSchema: this.managementService.getStoreSchema(this.params.store),
+      documents: this.managementService.listDocuments(this.params.store),
+    }).subscribe(({ storeSchema, documents }) => {
+      this.storeSchema = storeSchema;
+      this.documents = documents;
+      this.loaderService.loading = false;
+      this.pickedShown = true;
+      this.cdr.markForCheck();
+    });
   }
 
   protected onSelect(docRef: DocumentReference) {
