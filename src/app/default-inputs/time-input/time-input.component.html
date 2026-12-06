@@ -1,0 +1,7 @@
+<input class="input"
+       type="time"
+       step="1"
+       [class.is-danger]="invalid"
+       [value]="value || ''"
+       [placeholder]="example || ''"
+       (input)="onInput($event)">

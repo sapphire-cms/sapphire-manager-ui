@@ -1,0 +1,7 @@
+<input class="input"
+       type="datetime-local"
+       step="1"
+       [class.is-danger]="invalid"
+       [value]="localDateTime"
+       [placeholder]="example || ''"
+       (input)="onInput($event)">

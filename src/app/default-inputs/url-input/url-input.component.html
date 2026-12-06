@@ -1,0 +1,18 @@
+<div class="field has-addons">
+  <p class="control">
+    <a class="button is-static">
+      <span class="icon">
+        <i class="fa-solid fa-globe"></i>
+      </span>
+    </a>
+  </p>
+
+  <p class="control is-expanded">
+    <input class="input"
+           type="url"
+           [class.is-danger]="invalid"
+           [value]="value || ''"
+           [placeholder]="example || ''"
+           (input)="onInput($event)">
+  </p>
+</div>

@@ -6,6 +6,7 @@ import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@
 })
 export abstract class AbstractInput<T> {
 
+  // TODO: type params
   @Input()
   public params: any;
 
